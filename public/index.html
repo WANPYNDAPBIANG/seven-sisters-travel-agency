@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven Sisters Travels Agency</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Seven Sisters Travels Agency</h1>
+<nav>
+
+    <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li id="loginLink">
+            <a href="login.html">Login</a>
+        </li>
+
+        <li id="registerLink">
+            <a href="register.html">Register</a>
+        </li>
+
+        <li id="adminLink">
+            <a href="admin-login.html">Admin Login</a>
+        </li>
+
+        <li id="welcomeUser" style="display:none;"></li>
+
+        <li id="logoutBtn" style="display:none;">
+            <a href="#">Logout</a>
+        </li>
+
+    </ul>
+
+</nav>
+    </header>
+
+    <main>
+    <section class="hero">
+    <h2>Explore Meghalaya With Us</h2>
+
+    <p>
+        Discover waterfalls, hills, caves, and beautiful
+        homestays across Meghalaya.
+    </p>
+
+    <a href="register.html" class="btn">
+        Start Your Journey
+    </a>
+    <br>
+
+    <a href="booking.html" class="btn">
+    Book a Cab
+</a>
+    </section>
+    <section>
+        <h2>Popular Destinations</h2>
+        <div class="destinations" id="destinationContainer">
+</div>
+        <div class="destinations">
+            <div class="destination">
+            <img class="destination-img" src="images/image (1).jpg" alt="Waterfall">
+            <h3>Waterfall</h3>
+            <p>Experience the beauty of Meghalaya's stunning waterfalls.</p>
+
+            <a href="booking.html" class="book-btn">
+        Book Now
+    </a>
+        </div>
+        <div class="destination">
+            <img class="destination-img" src="images/image (6).jpg" alt="Valley">
+            <h3>Valley</h3>
+            <p>Discover the serene beauty of Meghalaya's lush valleys.</p>
+        </div>
+                <div class="destination">
+            <img class="destination-img" src="images/image (8).jpg" alt="Valley">
+            <h3>Valley</h3>
+            <p>a blue sky with the perfect mountains and the perfect weather.
+            </p>
+        </div>
+        <div class="destination">
+            <img class="destination-img" src="images/image (2).jpg" alt="Nohkalikai Falls">
+            <h3>Nohkalikai Falls</h3>
+            <p>Experience the breathtaking beauty of Meghalaya's highest waterfall.</p>
+        </div>
+
+                <div class="destination">
+            <img class="destination-img" src="images/image (3).jpg" alt="Nohkalikai Falls">
+            <h3>Paddy fields</h3>
+            <p>Experience the vibrant green landscapes of Meghalaya's paddy fields.</p>
+        </div>
+        </div>
+            
+        
+    </section>
+
+    <section class="packages">
+
+    <h2>Travel Packages</h2>
+
+    <div class="package">
+
+        <h3>Shillong Tour</h3>
+
+        <p>3 Days / 2 Nights</p>
+
+        <p>₹5000</p>
+
+    </div>
+
+</section>
+
+<section class="why-us">
+
+    <h2>Why Choose Us?</h2>
+
+    <ul>
+        <li>Affordable Packages</li>
+        <li>Local Travel Guides</li>
+        <li>Safe and Comfortable Trips</li>
+        <li>24/7 Support</li>
+    </ul>
+
+</section>
+
+<section class="gallery">
+
+    <h2>Travel Gallery</h2>
+
+    <img class="destination-img"src="images/image (1).jpg" alt="Gallery Image 1">
+    <img class="destination-img"src="images/image (2).jpg" alt="Gallery Image 2">
+    <img class="destination-img" src="images/image (3).jpg" alt="Gallery Image 3">
+
+</section>
+
+<section class="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Email: sevensisterstravels@gmail.com</p>
+
+    <p>Phone: +91 60097 73776</p>
+
+</section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Seven Sisters Travels Agency. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+    // get logged in user
+    let user = localStorage.getItem("user");
+    let name = localStorage.getItem("name");
+
+    // elements
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+
+    const welcomeUser = document.getElementById("welcomeUser");
+
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    // if logged in
+    if(user){
+
+        // hide login/register
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+
+        // show welcome message
+        welcomeUser.style.display = "block";
+        logoutBtn.style.display = "block";
+
+        welcomeUser.innerHTML =
+        `<a href="#">👤 ${name}</a>`;
+    }
+
+    // logout
+    logoutBtn.addEventListener("click", () => {
+
+        localStorage.removeItem("user");
+
+        alert("Logged out successfully");
+
+        window.location.href = "login.html";
+
+    });
+
+    // GET DESTINATIONS
+
+app.get('/destinations', (req, res) => {
+
+    const sql = 'SELECT * FROM destinations';
+
+    db.query(sql, (err, results) => {
+
+        if(err){
+
+            return res.json([]);
+
+        }
+
+        res.json(results);
+
+    });
+
+});
+
+fetch('http://localhost:3000/destinations')
+
+.then(response => response.json())
+
+.then(data => {
+
+    const container =
+    document.getElementById('destinationContainer');
+
+    data.forEach(destination => {
+
+        container.innerHTML += `
+
+        <div class="destination">
+
+            <img
+            class="destination-img"
+            src="${destination.image}">
+
+            <h3>${destination.title}</h3>
+
+            <p>${destination.description}</p>
+
+        </div>
+
+        `;
+
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
